@@ -6006,13 +6006,13 @@ html body #tn-pop#tn-pop button.pf-ok{width:auto;background:#f5c518!important;co
 <div id="tn-pop" hidden></div>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},links=$("tn-links"),pop=$("tn-pop");
+var $=function(i){return document.getElementById(i)},links=$("tn-links"),pop=$("tn-pop");function installApp(){if(window.__install){window.__install.prompt();window.__install=null}else alert("Sur iPhone : bouton Partager puis « Sur l’écran d’accueil ».\nAilleurs : menu du navigateur puis « Installer l’application ».")}
 function close(){pop.hidden=true;delete pop.dataset.prof}
 function go(v){close();var m=document.querySelector('.main-menu-item[data-menu-target="'+v+'"]');if(m)m.click();links.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x.dataset.v===v)});scrollTo(0,0)}
 function open(at,items){pop.textContent="";items.forEach(function(it){var b=document.createElement("button");b.type="button";b.textContent=it[0];b.onclick=function(){close();it[1]()};pop.appendChild(b)});pop.hidden=false;var r=at.getBoundingClientRect();pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pop.offsetWidth-8))+"px"}
 function link(t,v,fn,cls){var b=document.createElement("button");b.type="button";b.textContent=t;if(v)b.dataset.v=v;if(cls)b.className=cls;b.onclick=function(e){e.stopPropagation();fn?fn(b):go(v)};links.appendChild(b)}
 link("Boosters","vb");links.firstChild.className="on";link("Collection","vc");link("Marché","vs");link("Jouer","va");
-link("Plus ▾",null,function(b){var items=[];document.querySelectorAll(".main-menu-grid .main-menu-item").forEach(function(m){if(/^(vb|vc|vs|va|vq)$/.test(m.dataset.menuTarget||""))return;var c=m.cloneNode(true),y=c.querySelector(".menu-symbol"),sym=y?y.textContent:"";if(y)y.remove();items.push([(sym?sym+"  ":"")+c.textContent.trim(),function(){m.click();links.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});scrollTo(0,0)}])});open(b,items)});
+link("Plus ▾",null,function(b){var items=[];document.querySelectorAll(".main-menu-grid .main-menu-item").forEach(function(m){if(/^(vb|vc|vs|va|vq)$/.test(m.dataset.menuTarget||""))return;var c=m.cloneNode(true),y=c.querySelector(".menu-symbol"),sym=y?y.textContent:"";if(y)y.remove();items.push([(sym?sym+"  ":"")+c.textContent.trim(),function(){m.click();links.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});scrollTo(0,0)}])});if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone))items.push(["📲  Installer l’app",installApp]);open(b,items)});
 link("🎁 Événements ▾",null,function(b){open(b,[["Calendrier de l’Avent",function(){go("vb");var a=$("adv-banner");if(a)a.click()}],["Pack du jour",function(){go("vb")}]])},"gold");
 $("tn-mis").onclick=function(){go("vq")};$("tn-money").onclick=function(){go("vb")};
 $("tn-bell").onclick=function(e){e.stopPropagation();var a=$("adv-banner"),items=[];if(a&&a.offsetParent!==null||a&&a.textContent.trim())items.push([a.textContent.trim(),function(){go("vb");a.click()}]);if($("menu-dot")&&$("menu-dot").style.display==="block")items.push(["Une récompense t’attend dans les missions",function(){go("vq")}]);open(this,items.length?items:[["Rien de neuf pour l’instant.",function(){}]])};
@@ -6027,7 +6027,7 @@ try{[["Points",$("tn-p").textContent],["Cartes",Object.keys(own).length],["Ticke
 pop.querySelector(".pf-ok").onclick=function(){var v=inp.value;go("vp");var f=$("ppseudo"),sv=$("psave");if(f&&sv){f.value=v;sv.click()}};
 function row(t,fn){var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=function(){close();fn()};pop.appendChild(b)}
 row("顔  Mon profil public",function(){go("vp")});
-row("📲  Installer l’app",function(){if(window.__install){window.__install.prompt();window.__install=null}else alert("Sur iPhone : bouton Partager puis « Sur l’écran d’accueil ».\nAilleurs : menu du navigateur puis « Installer l’application ».")});
+row("📲  Installer l’app",installApp);
 row("⚙  Paramètres",function(){var b=$("menu-settings-btn");if(b)b.click()});
 if(logged)row("⇥  Se déconnecter",function(){$("auth-logout").click()});
 pop.dataset.prof="1";pop.hidden=false;pop.style.left=Math.max(8,innerWidth-pop.offsetWidth-16)+"px"};
